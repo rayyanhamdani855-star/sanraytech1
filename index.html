@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SanRay Tech — Innovative Digital Solutions for Modern Businesses</title>
+    <link rel="icon" type="image/png" href="images/logo.png.png">
+    <meta name="description" content="SANRAY Tech delivers professional Web Design & Development, Graphic Designing, and Vector Tracing services with premium quality.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config={theme:{extend:{colors:{bg:'#F8FAFC',surface:'#FFFFFF',primary:'#2563EB',accent:'#F97316',heading:'#0F172A',body:'#475569',muted:'#64748B',light:'#F1F5F9'},fontFamily:{heading:['Space Grotesk','sans-serif'],body:['Inter','sans-serif']},borderRadius:{'2xl':'18px','3xl':'24px'}}}}
+    </script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        ::selection{background:rgba(37,99,235,0.2);color:#0F172A}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:#215991}
+        ::-webkit-scrollbar-thumb{background:#2563EB;border-radius:3px}
+        #scroll-progress{position:fixed;top:0;left:0;height:3px;z-index:10001;background:linear-gradient(90deg,#2563EB,#F97316);width:0%;transition:width .1s linear}
+        .card{background:#FFFFFF;border-radius:18px;border:1px solid #E2E8F0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.08),0 0 0 1px rgba(37,99,235,0.1)}
+        .gradient-text{background:linear-gradient(135deg,#2563EB,#F97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .gradient-text-sub{background:linear-gradient(135deg,#0F172A,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .float-1{animation:f1 6s ease-in-out infinite}.float-2{animation:f2 8s ease-in-out infinite}.float-3{animation:f3 7s ease-in-out infinite}
+        @keyframes f1{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+        @keyframes f2{0%,100%{transform:translateY(0)}50%{transform:translateY(-25px)}}
+        @keyframes f3{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-15px) translateX(10px)}}
+        .btn-primary{position:relative;overflow:hidden;background:#2563EB;transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#2563EB,#F97316);opacity:0;transition:opacity .4s}
+        .btn-primary:hover::before{opacity:1}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,99,235,0.3)}
+        .btn-primary span,.btn-primary svg{position:relative;z-index:1}
+        .btn-outline{position:relative;overflow:hidden;border:2px solid #2563EB;transition:all .4s cubic-bezier(.4,0,.2,1)}
+        .btn-outline:hover{border-color:#F97316;background:rgba(249,115,22,0.05);transform:translateY(-2px);box-shadow:0 4px 20px rgba(249,115,22,0.15)}
+        .btn-outline span{position:relative;z-index:1}
+        .reveal{opacity:0;transform:translateY(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .reveal-left.active{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(40px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+        .reveal-right.active{opacity:1;transform:translateX(0)}
+        .input-field{background:#F8FAFC;border:1.5px solid #E2E8F0;transition:all .3s}
+        .input-field:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,0.1);outline:none;background:#fff}
+        .faq-answer{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1)}
+        .faq-answer.open{max-height:300px}
+        .testimonial-track{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+        .loading-screen{position:fixed;inset:0;z-index:99999;background:#F8FAFC;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+        .loading-screen.hidden{opacity:0;visibility:hidden}
+        .loader-ring{width:50px;height:50px;border-radius:50%;border:3px solid #E2E8F0;border-top-color:#2563EB;animation:spin 1s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        .whatsapp-float{position:fixed;bottom:24px;right:24px;z-index:9998;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:all .3s;cursor:pointer}
+        .whatsapp-float:hover{transform:scale(1.1) translateY(-3px)}
+        .scroll-top{position:fixed;bottom:90px;right:28px;z-index:9998;width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid #E2E8F0;color:#2563EB;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+        .scroll-top.visible{opacity:1;visibility:visible}
+        .scroll-top:hover{background:#2563EB;color:#fff;border-color:#2563EB;transform:translateY(-3px)}
+        .nav-link{position:relative}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:#F97316;transition:all .3s;transform:translateX(-50%)}
+        .nav-link:hover::after,.nav-link.active-link::after{width:100%}
+        .lightbox-overlay{position:fixed;inset:0;z-index:99998;background:rgba(15,23,42,0.8);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s}
+        .lightbox-overlay.open{opacity:1;visibility:visible}
+        .step-connector{position:absolute;top:28px;left:calc(50% + 28px);width:calc(100% - 56px);height:2px;background:linear-gradient(90deg,#2563EB,#F97316)}
+        @media(max-width:768px){.step-connector{display:none}}
+        .stat-number{font-variant-numeric:tabular-nums}
+        .mobile-menu{position:fixed;inset:0;z-index:9990;background:#F8FAFC;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+        .mobile-menu.open{transform:translateX(0)}
+        .tag-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.75rem;background:#EFF6FF;border:1px solid #BFDBFE;color:#2563EB;transition:all .3s}
+        .tag-pill:hover{background:#DBEAFE;border-color:#93C5FD}
+        .tag-orange{background:#FFF7ED;border:1px solid #FED7AA;color:#EA580C}
+        .tag-orange:hover{background:#FFEDD5}
+        .hero-pattern{background-image:radial-gradient(circle at 20% 50%,rgba(37,99,235,0.06) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(249,115,22,0.05) 0%,transparent 50%),radial-gradient(circle at 50% 80%,rgba(37,99,235,0.03) 0%,transparent 50%)}
+        .dot-pattern{background-image:radial-gradient(circle,#CBD5E1 1px,transparent 1px);background-size:24px 24px}
+    </style>
+</head>
+<body class="bg-bg text-body font-body overflow-x-hidden">
+
+<div class="loading-screen" id="loadingScreen"><div class="text-center"><img src="images/logo.png.png" alt="SanRay Tech" class="h-16 w-auto mx-auto mb-4 animate-pulse"><p class="text-muted text-sm font-body tracking-widest uppercase">SanRay Tech</p></div></div>
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-[10000] transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+       <a href="#home" class="flex items-center gap-2.5 group">
+           
+            <span class="font-heading font-bold text-xl group-hover:text-primary transition-colors"><span class="text-accent">San</span><span class="text-primary">Ray</span><span class="text-muted text-sm font-medium ml-1">Tech</span></span>
+        </a>
+        <div class="hidden lg:flex items-center gap-8">
+            <a href="#home" class="nav-link active-link text-sm font-medium text-white hover:text-accent transition-colors">Home</a>
+            <a href="#about" class="nav-link text-sm font-medium text-white/60 hover:text-accent transition-colors">About</a>
+            <a href="#services" class="nav-link text-sm font-medium text-white/60 hover:text-accent transition-colors">Services</a>
+            <a href="#portfolio" class="nav-link text-sm font-medium text-white/60 hover:text-accent transition-colors">Portfolio</a>
+            <a href="#faq" class="nav-link text-sm font-medium text-white/60 hover:text-accent transition-colors">FAQ</a>
+            <a href="#contact" class="nav-link text-sm font-medium text-white/60 hover:text-accent transition-colors">Contact</a>
+        </div>
+        <div class="hidden lg:block">
+            <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-6 py-2.5 rounded-2xl text-sm font-semibold text-white"><span>Get Free Quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <button id="mobileToggle" class="lg:hidden text-white p-2" aria-label="Menu"></button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+    <div class="flex flex-col h-full justify-center items-center gap-8">
+        <a href="#home" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">Home</a>
+        <a href="#about" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">About</a>
+        <a href="#services" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">Services</a>
+        <a href="#portfolio" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">Portfolio</a>
+        <a href="#faq" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">FAQ</a>
+        <a href="#contact" class="mobile-link text-2xl font-heading font-bold text-heading hover:text-primary transition-colors">Contact</a>
+        <a href="#contact" class="btn-primary mt-4 inline-flex items-center gap-2 px-8 py-3 rounded-2xl text-base font-semibold text-white"><span>Get Free Quote</span></a>
+    </div>
+    <button id="mobileClose" class="absolute top-6 right-6 text-heading p-2" aria-label="Close"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+</div>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden hero-pattern">
+    <div class="absolute inset-0 dot-pattern opacity-30"></div>
+    <div class="absolute top-20 left-10 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] float-1"></div>
+    <div class="absolute bottom-20 right-10 w-[350px] h-[350px] bg-accent/5 rounded-full blur-[100px] float-2"></div>
+    <div class="absolute top-40 right-[15%] w-16 h-16 border-2 border-primary/10 rounded-2xl float-1 rotate-12 hidden lg:block"></div>
+    <div class="absolute bottom-40 left-[12%] w-10 h-10 border-2 border-accent/10 rounded-full float-2 hidden lg:block"></div>
+    <div class="absolute top-[60%] left-[8%] w-3 h-3 bg-primary/20 rounded-full float-3 hidden lg:block"></div>
+    <div class="absolute bottom-32 right-[10%] w-4 h-4 bg-accent/15 rounded-full float-1 hidden lg:block"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 lg:py-0 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-2 mb-8">
+                    <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                    <span class="text-xs font-semibold text-primary tracking-wider uppercase">Digital Creative Agency</span>
+                </div>
+                <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold text-heading leading-[1.05] mb-6">Build. Design.<br><span class="gradient-text">Create.</span></h1>
+                <p class="text-xl sm:text-2xl font-heading font-medium text-heading/70 mb-4">Digital Solutions That Elevate Your Brand.</p>
+                <p class="text-base text-body leading-relaxed mb-10 max-w-xl">SANRAY Tech delivers professional Web Design & Development, Graphic Designing, and Vector Tracing services with premium quality, modern creativity, and fast turnaround.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="btn-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-sm font-semibold text-white"><span>Get Free Quote</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    <a href="#portfolio" class="btn-outline inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-sm font-semibold text-heading"><span>View Portfolio</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></a>
+                </div>
+                <div class="flex items-center gap-8 mt-12 pt-8 border-t border-slate-200">
+                    <div class="text-center"><p class="text-3xl font-heading font-bold text-heading stat-number" data-target="150">0</p><p class="text-xs text-muted mt-1">Projects Done</p></div>
+                    <div class="w-px h-12 bg-slate-200"></div>
+                    <div class="text-center"><p class="text-3xl font-heading font-bold text-heading stat-number" data-target="120">0</p><p class="text-xs text-muted mt-1">Happy Clients</p></div>
+                    <div class="w-px h-12 bg-slate-200"></div>
+                    <div class="text-center"><p class="text-3xl font-heading font-bold text-heading stat-number" data-target="5">0</p><p class="text-xs text-muted mt-1">Years Experience</p></div>
+                </div>
+            </div>
+            <div class="relative hidden lg:flex items-center justify-center">
+                <div class="relative w-full max-w-lg">
+                    <!-- Gradient Background Circle -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-accent/20 via-primary/10 to-accent/5 rounded-full blur-[80px]"></div>
+                    <div class="absolute top-10 left-10 w-[300px] h-[300px] bg-gradient-to-tr from-primary/15 to-accent/15 rounded-full blur-[60px] float-1"></div>
+                    <div class="absolute bottom-10 right-10 w-[250px] h-[250px] bg-gradient-to-bl from-accent/20 to-primary/10 rounded-full blur-[70px] float-2"></div>
+                    
+                    <!-- Logo Container with Gradient Border -->
+                    <div class="relative z-10 flex items-center justify-center">
+                        <div class="relative">
+                            <!-- Outer Gradient Ring -->
+                            <div class="absolute -inset-4 bg-gradient-to-br from-accent via-primary to-accent rounded-[32px] opacity-20 blur-sm float-3"></div>
+                            <div class="absolute -inset-3 bg-gradient-to-br from-accent via-primary to-accent rounded-[28px] opacity-10"></div>
+                            
+                            <!-- Logo Card -->
+                            <div class="relative bg-white/90 backdrop-blur-xl rounded-3xl p-10 shadow-2xl shadow-primary/10 border border-white/50">
+                                <img src="images/logo.png.png" alt="SanRay Tech Logo" class="w-72 h-auto drop-shadow-lg">
+                                
+                                <!-- Service Tags -->
+                                <div class="flex justify-center gap-2 mt-8">
+                                    <div class="px-4 py-2 rounded-xl bg-primary/10 text-primary text-xs font-semibold">Web Design</div>
+                                    <div class="px-4 py-2 rounded-xl bg-accent/10 text-accent text-xs font-semibold">Graphics</div>
+                                    <div class="px-4 py-2 rounded-xl bg-primary/5 text-primary text-xs font-semibold">Vector</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Badges -->
+                    <div class="absolute -top-4 -right-4 bg-white rounded-2xl px-4 py-3 shadow-lg border border-slate-100 float-1 z-20">
+                        <div class="flex items-center gap-2">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span class="text-sm font-semibold text-heading">5.0 Rating</span>
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl px-4 py-3 shadow-lg border border-slate-100 float-2 z-20">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <span class="text-sm font-semibold text-heading">100% Satisfaction</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 -left-8 bg-white rounded-xl px-3 py-2 shadow-lg border border-slate-100 float-3 z-20">
+                        <span class="text-xs font-semibold text-accent">Fast Delivery ⚡</span>
+                    </div>
+                    <div class="absolute top-8 left-8 bg-white rounded-xl px-3 py-2 shadow-lg border border-slate-100 float-2 z-20">
+                        <span class="text-xs font-semibold text-primary">Professional ✨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative py-24 lg:py-32 overflow-hidden bg-light">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal-left">
+                <div class="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-xs font-semibold text-primary tracking-wider uppercase">About Us</span></div>
+                <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading leading-tight mb-6">We Craft Digital <br><span class="gradient-text">Experiences</span> That Matter</h2>
+                <p class="text-body leading-relaxed mb-6">SANRAY Tech is a creative digital agency specializing in professional web design, graphic design, and vector tracing services. We blend innovative thinking with technical excellence to deliver solutions that make brands stand out.</p>
+                <p class="text-body leading-relaxed mb-8">With over 5 years of experience and 150+ successful projects, we've built a reputation for premium quality, fast turnaround, and unmatched customer satisfaction.</p>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="card p-5 border-l-4 border-l-primary"><div class="text-2xl font-heading font-bold text-heading mb-1">150+</div><div class="text-sm text-muted">Projects Completed</div></div>
+                    <div class="card p-5 border-l-4 border-l-accent"><div class="text-2xl font-heading font-bold text-heading mb-1">120+</div><div class="text-sm text-muted">Satisfied Clients</div></div>
+                    <div class="card p-5 border-l-4 border-l-primary"><div class="text-2xl font-heading font-bold text-heading mb-1">5+</div><div class="text-sm text-muted">Years Experience</div></div>
+                    <div class="card p-5 border-l-4 border-l-accent"><div class="text-2xl font-heading font-bold text-heading mb-1">24/7</div><div class="text-sm text-muted">Client Support</div></div>
+                </div>
+                <a href="#services" class="btn-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl text-sm font-semibold text-white"><span>Explore Services</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+            <div class="reveal-right">
+                <div class="card p-8 shadow-lg shadow-slate-100">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div><h4 class="font-heading font-semibold text-heading mb-1">Innovation First</h4><p class="text-sm text-body">We stay ahead of design trends and technologies to deliver cutting-edge solutions.</p></div></div>
+                        <div class="border-t border-slate-100"></div>
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div><h4 class="font-heading font-semibold text-heading mb-1">Passion Driven</h4><p class="text-sm text-body">Every project is treated with dedication, creativity, and attention to the finest details.</p></div></div>
+                        <div class="border-t border-slate-100"></div>
+                        <div class="flex items-start gap-4"><div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center flex-shrink-0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h4 class="font-heading font-semibold text-heading mb-1">Client Focused</h4><p class="text-sm text-body">Your vision is our priority. We collaborate closely to exceed expectations every time.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-accent/5 border border-accent/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-accent"></div><span class="text-xs font-semibold text-accent tracking-wider uppercase">Our Services</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">Premium Digital <span class="gradient-text">Services</span></h2>
+            <p class="text-body max-w-2xl mx-auto">We offer comprehensive digital solutions tailored to elevate your brand and drive real business results.</p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="reveal card p-8" style="transition-delay:.1s"><div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><h3 class="font-heading text-xl font-bold text-heading mb-3">Web Design & Development</h3><p class="text-sm text-body mb-6 leading-relaxed">Custom-built websites that are fast, responsive, and designed to convert visitors into customers.</p><div class="flex flex-wrap gap-2"><span class="tag-pill">Business Websites</span><span class="tag-pill">Landing Pages</span><span class="tag-pill">Portfolio Sites</span><span class="tag-pill">E-Commerce</span><span class="tag-pill">Responsive</span><span class="tag-pill">Redesign</span><span class="tag-pill">Maintenance</span></div></div>
+            <div class="reveal card p-8" style="transition-delay:.2s"><div class="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center mb-6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div><h3 class="font-heading text-xl font-bold text-heading mb-3">Graphic Designing</h3><p class="text-sm text-body mb-6 leading-relaxed">Eye-catching visual designs that communicate your brand message with clarity and impact.</p><div class="flex flex-wrap gap-2"><span class="tag-orange">Social Media</span><span class="tag-orange">Business Cards</span><span class="tag-orange">Flyers</span><span class="tag-orange">Brochures</span><span class="tag-orange">Brand Identity</span><span class="tag-orange">Posters</span><span class="tag-orange">Marketing</span></div></div>
+            <div class="reveal card p-8" style="transition-delay:.3s"><div class="w-14 h-14 rounded-2xl bg-primary/5 flex items-center justify-center mb-6"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-9 6 18 3-9h4"/></svg></div><h3 class="font-heading text-xl font-bold text-heading mb-3">Vector Tracing</h3><p class="text-sm text-body mb-6 leading-relaxed">Pixel-perfect vector conversions that ensure your artwork is scalable and print-ready.</p><div class="flex flex-wrap gap-2"><span class="tag-pill">Logo Vectorization</span><span class="tag-pill">Raster to Vector</span><span class="tag-pill">Image to Vector</span><span class="tag-pill">Print Ready</span><span class="tag-pill">AI</span><span class="tag-pill">EPS</span><span class="tag-pill">SVG</span><span class="tag-pill">PDF</span><span class="tag-pill">CDR</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="relative py-24 lg:py-32 overflow-hidden bg-light">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-xs font-semibold text-primary tracking-wider uppercase">Why Choose Us</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">What Sets Us <span class="gradient-text-sub">Apart</span></h2>
+            <p class="text-body max-w-2xl mx-auto">We don't just deliver projects — we deliver excellence that speaks for itself.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+            <div class="reveal card p-6 text-center" style="transition-delay:.05s"><div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">100% Professional</h4><p class="text-xs text-muted">Enterprise-grade quality</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.1s"><div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Fast Delivery</h4><p class="text-xs text-muted">Quick turnaround always</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.15s"><div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Affordable Pricing</h4><p class="text-xs text-muted">Premium within budget</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.2s"><div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Unlimited Revisions</h4><p class="text-xs text-muted">Until you're satisfied</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.25s"><div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Creative Team</h4><p class="text-xs text-muted">Talented designers & devs</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.3s"><div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Modern Designs</h4><p class="text-xs text-muted">Trendsetting aesthetics</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.35s"><div class="w-12 h-12 rounded-2xl bg-primary/5 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Customer Satisfaction</h4><p class="text-xs text-muted">Your happiness = success</p></div>
+            <div class="reveal card p-6 text-center" style="transition-delay:.4s"><div class="w-12 h-12 rounded-2xl bg-accent/10 flex items-center justify-center mx-auto mb-4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h4 class="font-heading font-semibold text-heading text-sm mb-1">Responsive Support</h4><p class="text-xs text-muted">Always here for you</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- PROCESS -->
+<section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-accent/5 border border-accent/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-accent"></div><span class="text-xs font-semibold text-accent tracking-wider uppercase">Our Process</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">How We <span class="gradient-text">Work</span></h2>
+            <p class="text-body max-w-2xl mx-auto">A streamlined 4-step process designed for clarity, speed, and exceptional results.</p>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            <div class="reveal relative" style="transition-delay:.1s"><div class="hidden lg:block step-connector"></div><div class="card p-6 text-center"><div class="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-5 text-white font-heading font-bold text-lg shadow-lg shadow-primary/20">1</div><h4 class="font-heading font-bold text-heading mb-2">Contact Us</h4><p class="text-sm text-muted">Reach out with your project details.</p></div></div>
+            <div class="reveal relative" style="transition-delay:.2s"><div class="hidden lg:block step-connector"></div><div class="card p-6 text-center"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center mx-auto mb-5 text-white font-heading font-bold text-lg shadow-lg shadow-primary/20">2</div><h4 class="font-heading font-bold text-heading mb-2">Discuss Project</h4><p class="text-sm text-muted">We plan the perfect approach.</p></div></div>
+            <div class="reveal relative" style="transition-delay:.3s"><div class="hidden lg:block step-connector"></div><div class="card p-6 text-center"><div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center mx-auto mb-5 text-white font-heading font-bold text-lg shadow-lg shadow-primary/20">3</div><h4 class="font-heading font-bold text-heading mb-2">Design & Develop</h4><p class="text-sm text-muted">Crafted with precision & creativity.</p></div></div>
+            <div class="reveal" style="transition-delay:.4s"><div class="card p-6 text-center"><div class="w-14 h-14 rounded-full bg-accent flex items-center justify-center mx-auto mb-5 text-white font-heading font-bold text-lg shadow-lg shadow-accent/20">4</div><h4 class="font-heading font-bold text-heading mb-2">Delivery</h4><p class="text-sm text-muted">Final files with unlimited revisions.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="relative py-24 lg:py-32 overflow-hidden bg-light">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <div class="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-xs font-semibold text-primary tracking-wider uppercase">Portfolio</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">Our Vector Tracing <span class="gradient-text">Work</span></h2>
+            <p class="text-body max-w-2xl mx-auto">Before & After results of our professional vector tracing — pixel-perfect conversions every time.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+
+            <div class="reveal" style="transition-delay:.05s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(0)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-1.jpg" alt="Russell's Lawn Care Logo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Russell's Lawn Care Logo</h4><p class="text-sm text-white/70 mt-1">Complex badge logo with star emblem & script text</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.1s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(1)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-2.jpg" alt="Tiger Tennis Mascot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Tiger Tennis Mascot</h4><p class="text-sm text-white/70 mt-1">Sports mascot illustration to clean vector</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.15s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(2)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-3.jpg" alt="WOW Workshop Logo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">WOW Workshop Logo</h4><p class="text-sm text-white/70 mt-1">Event logo with cyclist & mountain illustration</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.2s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(3)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-4.jpg" alt="Hard Work Money Badge" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Hard Work Money Badge</h4><p class="text-sm text-white/70 mt-1">Detailed badge with hand & currency illustration</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.25s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(4)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-5.jpg" alt="Riverview Book Club Design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Riverview Book Club Design</h4><p class="text-sm text-white/70 mt-1">Intricate line art with fantasy elements</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.3s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(5)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-6.jpg" alt="Green Sox Baseball Logo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Green Sox Baseball Logo</h4><p class="text-sm text-white/70 mt-1">Sports team mascot logo vectorization</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.35s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(6)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-7.jpg" alt="Varsity Cheer Logo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Varsity Cheer Logo</h4><p class="text-sm text-white/70 mt-1">Clean badge with paw print vectorization</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.4s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(7)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-8.jpg" alt="GV Cardinal Mascot" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">GV Cardinal Mascot</h4><p class="text-sm text-white/70 mt-1">School mascot head & full body vectorization</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.45s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(8)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-9.jpg" alt="Nana's Coffee House Logo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Nana's Coffee House Logo</h4><p class="text-sm text-white/70 mt-1">Cafe logo with house & cup illustration</p></div></div></div></div></div>
+
+            <div class="reveal" style="transition-delay:.5s"><div class="group card overflow-hidden cursor-pointer" onclick="openLightbox(9)"><div class="relative overflow-hidden aspect-[4/3]"><img src="images/portfolio/vector-10.jpg" alt="Denton Farmpark Illustration" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy"><div class="absolute inset-0 bg-gradient-to-t from-heading/80 via-heading/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6"><div><span class="inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-medium text-white mb-2">Vector Tracing</span><h4 class="font-heading font-bold text-white">Denton Farmpark Illustration</h4><p class="text-sm text-white/70 mt-1">Photo to vector — vintage vehicles & building</p></div></div></div></div></div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+    <button onclick="closeLightbox(event)" class="absolute top-6 right-6 text-white/60 hover:text-white transition-colors z-10" aria-label="Close"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="max-w-4xl w-full mx-6 bg-white rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+        <img id="lightboxImg" src="" alt="" class="w-full aspect-video object-cover">
+        <div class="p-8"><span id="lightboxTag" class="tag-pill mb-3"></span><h3 id="lightboxTitle" class="font-heading text-2xl font-bold text-heading mt-3"></h3><p id="lightboxDesc" class="text-body mt-2"></p></div>
+    </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-accent/5 border border-accent/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-accent"></div><span class="text-xs font-semibold text-accent tracking-wider uppercase">Testimonials</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">What Our Clients <span class="gradient-text">Say</span></h2>
+            <p class="text-body max-w-2xl mx-auto">Real feedback from real clients who trust us with their brand.</p>
+        </div>
+        <div class="relative overflow-hidden reveal">
+            <div class="testimonial-track flex" id="testimonialTrack">
+                <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-3"><div class="card p-8 h-full"><div class="flex gap-1 mb-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="text-sm text-body leading-relaxed mb-6">"SANRAY Tech transformed our online presence completely. The website they built is not just beautiful — it actually converts. Our inquiries increased by 200%."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-heading font-bold text-sm">MR</div><div><p class="text-sm font-semibold text-heading">Michael Rodriguez</p><p class="text-xs text-muted">CEO, TechVenture Inc.</p></div></div></div></div>
+                <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-3"><div class="card p-8 h-full"><div class="flex gap-1 mb-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="text-sm text-body leading-relaxed mb-6">"The brand identity package was phenomenal. Every detail was thought through — from color palette to typography. SANRAY truly understands modern design."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white font-heading font-bold text-sm">SK</div><div><p class="text-sm font-semibold text-heading">Sarah Kim</p><p class="text-xs text-muted">Founder, Bloom Studio</p></div></div></div></div>
+                <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-3"><div class="card p-8 h-full"><div class="flex gap-1 mb-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="text-sm text-body leading-relaxed mb-6">"We had a low-res logo that looked terrible on prints. SANRAY converted it to perfect vector files. Print quality is now flawless at any size."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-heading flex items-center justify-center text-white font-heading font-bold text-sm">DP</div><div><p class="text-sm font-semibold text-heading">David Park</p><p class="text-xs text-muted">Director, PrintMax Co.</p></div></div></div></div>
+                <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-3"><div class="card p-8 h-full"><div class="flex gap-1 mb-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="text-sm text-body leading-relaxed mb-6">"Working with SANRAY was effortless. They understood our vision from day one and delivered a portfolio website that perfectly showcases our work."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-heading font-bold text-sm">EL</div><div><p class="text-sm font-semibold text-heading">Emily Laurent</p><p class="text-xs text-muted">Principal, ArchVision</p></div></div></div></div>
+                <div class="flex-shrink-0 w-full md:w-1/2 lg:w-1/3 px-3"><div class="card p-8 h-full"><div class="flex gap-1 mb-4"><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="#F97316" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><p class="text-sm text-body leading-relaxed mb-6">"The social media design package elevated our brand dramatically. Engagement rates tripled and followers consistently compliment our new visual identity."</p><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-accent/80 flex items-center justify-center text-white font-heading font-bold text-sm">JN</div><div><p class="text-sm font-semibold text-heading">James Nguyen</p><p class="text-xs text-muted">Marketing Lead, FreshBite</p></div></div></div></div>
+            </div>
+            <div class="flex justify-center gap-3 mt-8"><button onclick="slideTestimonial(-1)" class="w-12 h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center text-heading hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button onclick="slideTestimonial(1)" class="w-12 h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center text-heading hover:bg-primary hover:text-white hover:border-primary transition-all shadow-sm" aria-label="Next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="relative py-24 lg:py-32 overflow-hidden bg-light">
+    <div class="relative z-10 max-w-3xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-primary/5 border border-primary/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div><span class="text-xs font-semibold text-primary tracking-wider uppercase">FAQ</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">Frequently Asked <span class="gradient-text">Questions</span></h2>
+            <p class="text-body">Everything you need to know before getting started.</p>
+        </div>
+        <div class="space-y-4 reveal">
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">What types of websites do you design and develop?</span><svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">We design and develop all types of websites including business websites, landing pages, portfolio sites, e-commerce stores, blogs, and custom web applications. Every website is fully responsive, SEO-optimized, and built with modern technologies.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">How long does a typical project take to complete?</span><svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Simple landing pages take 3-5 business days, standard websites 7-14 days, and complex e-commerce or web apps 2-4 weeks. We always provide a clear timeline upfront.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">What file formats do you provide for vector tracing?</span><svg class="faq-icon w-5 h-5 text-accent flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">We deliver vector files in all major formats: AI, EPS, SVG, PDF, and CDR. All files are print-ready and scalable to any size without quality loss.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">Do you offer unlimited revisions?</span><svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Yes! We offer unlimited revisions on all services. We refine the design until you're completely satisfied with the final result.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">What is your pricing structure?</span><svg class="faq-icon w-5 h-5 text-accent flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Pricing is project-based and competitive. Packages start from under $100. Contact us for a free, no-obligation quote tailored to your needs.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">Can you redesign my existing website?</span><svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Absolutely. We specialize in website redesigns that modernize your presence while preserving your brand identity.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">Do you provide website maintenance after launch?</span><svg class="faq-icon w-5 h-5 text-accent flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Yes, we offer ongoing maintenance including updates, security patches, content changes, performance monitoring, and technical support.</p></div></div>
+            <div class="card overflow-hidden"><button class="w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)"><span class="font-heading font-semibold text-heading pr-4">How do I get started with a project?</span><svg class="faq-icon w-5 h-5 text-primary flex-shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button><div class="faq-answer px-6"><p class="text-sm text-body pb-6 leading-relaxed">Fill out our contact form or reach out via WhatsApp/email. We'll respond within 24 hours with a detailed proposal and quote.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 dot-pattern opacity-20"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-2 bg-accent/5 border border-accent/10 rounded-full px-4 py-2 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-accent"></div><span class="text-xs font-semibold text-accent tracking-wider uppercase">Contact Us</span></div>
+            <h2 class="font-heading text-4xl lg:text-5xl font-bold text-heading mb-4">Let's Start Your <span class="gradient-text">Project</span></h2>
+            <p class="text-body max-w-2xl mx-auto">Tell us about your vision and we'll bring it to life.</p>
+        </div>
+        <div class="grid lg:grid-cols-5 gap-8">
+            <div class="lg:col-span-2 reveal-left">
+                <div class="card p-8 shadow-lg shadow-slate-100">
+                    <h3 class="font-heading text-xl font-bold text-heading mb-6">Get In Touch</h3>
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><p class="text-sm font-semibold text-heading">Email</p><a href="mailto:hello@SANRAYtech.com" class="text-sm text-muted hover:text-primary transition-colors">hello@SANRAYtech.com</a></div></div>
+                        <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><p class="text-sm font-semibold text-heading">Phone</p><a href="tel:+1234567890" class="text-sm text-muted hover:text-accent transition-colors">+1 (234) 567-890</a></div></div>
+                        <div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-primary/5 flex items-center justify-center flex-shrink-0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><p class="text-sm font-semibold text-heading">Location</p><p class="text-sm text-muted">Remote — Worldwide</p></div></div>
+                    </div>
+                    <div class="border-t border-slate-100 mt-6 pt-6">
+                        <p class="text-sm font-semibold text-heading mb-4">Follow Us</p>
+                        <div class="flex gap-3">
+                            <a href="#" class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                            <a href="#" class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-all" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                            <a href="#" class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                            <a href="#" class="w-10 h-10 rounded-xl bg-heading/5 flex items-center justify-center text-heading hover:bg-heading hover:text-white transition-all" aria-label="X"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768"/><path d="M20 4l-6.768 6.768"/></svg></a>
+                        </div>
+                    </div>
+                    <div class="mt-6 rounded-2xl overflow-hidden border border-slate-100 aspect-video bg-light flex items-center justify-center"><div class="text-center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" class="mx-auto mb-2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><p class="text-xs text-muted">Serving Clients Worldwide</p></div></div>
+                </div>
+            </div>
+            <div class="lg:col-span-3 reveal-right">
+                <form id="contactForm" class="card p-8 shadow-lg shadow-slate-100">
+                    <input type="hidden" name="access_key" value="6960508d-ffa7-44e6-96c3-273aa87abf7f">
+                    <input type="hidden" name="subject" value="New Project Inquiry — SANRAY Tech">
+                    <input type="hidden" name="from_name" value="SANRAY Tech Website">
+                    <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                        <div><label class="block text-sm font-medium text-heading mb-2">Full Name <span class="text-accent">*</span></label><input type="text" name="name" required class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading placeholder:text-muted/60" placeholder="John Doe"></div>
+                        <div><label class="block text-sm font-medium text-heading mb-2">Email Address <span class="text-accent">*</span></label><input type="email" name="email" required class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading placeholder:text-muted/60" placeholder="john@example.com"></div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                        <div><label class="block text-sm font-medium text-heading mb-2">Phone Number <span class="text-accent">*</span></label><input type="tel" name="phone" required class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading placeholder:text-muted/60" placeholder="+1 (234) 567-890"></div>
+                        <div><label class="block text-sm font-medium text-heading mb-2">Company Name</label><input type="text" name="company" class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading placeholder:text-muted/60" placeholder="Optional"></div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                        <div><label class="block text-sm font-medium text-heading mb-2">Service Type <span class="text-accent">*</span></label><select name="service" required class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading appearance-none cursor-pointer" style="background-image:url(&quot;data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 16px center"><option value="">Select Service</option><option value="Web Design & Development">Web Design & Development</option><option value="Graphic Designing">Graphic Designing</option><option value="Vector Tracing">Vector Tracing</option><option value="Other">Other</option></select></div>
+                        <div><label class="block text-sm font-medium text-heading mb-2">Project Budget</label><select name="budget" class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading appearance-none cursor-pointer" style="background-image:url(&quot;data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E&quot;);background-repeat:no-repeat;background-position:right 16px center"><option value="">Select Budget</option><option value="Under $100">Under $100</option><option value="$100-$300">$100 – $300</option><option value="$300-$500">$300 – $500</option><option value="$500+">$500+</option></select></div>
+                    </div>
+                    <div class="mb-6"><label class="block text-sm font-medium text-heading mb-2">Message <span class="text-accent">*</span></label><textarea name="message" required rows="5" class="input-field w-full rounded-xl px-4 py-3 text-sm text-heading placeholder:text-muted/60 resize-none" placeholder="Tell us about your project..."></textarea></div>
+                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
+                    <button type="submit" id="submitBtn" class="btn-primary w-full flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-sm font-semibold text-white"><span id="submitText">Send Message</span><svg id="submitArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div id="submitSpinner" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div></button>
+                    <div id="formSuccess" class="hidden mt-4 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center">Message sent successfully! We'll get back to you within 24 hours.</div>
+                    <div id="formError" class="hidden mt-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm text-center">Something went wrong. Please try again.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-heading text-white">
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div class="col-span-2 lg:col-span-1">
+                <a href="#home" class="flex items-center gap-2.5 mb-4"><img src="images/logo.png.png" alt="SanRay Tech Logo" class="h-10 w-auto"><span class="font-heading font-bold text-xl"><span class="text-accent">San</span><span class="text-primary">Ray</span><span class="text-white/50 text-sm font-medium ml-1">Tech</span></span></a>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-white transition-all" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-accent hover:text-white transition-all" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-primary hover:text-white transition-all" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white/60 hover:bg-heading hover:text-white transition-all" aria-label="X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733-16z"/><path d="M4 20l6.768-6.768"/><path d="M20 4l-6.768 6.768"/></svg></a>
+                </div>
+            </div>
+            <div><h4 class="font-heading font-semibold text-white mb-4">Quick Links</h4><ul class="space-y-3"><li><a href="#home" class="text-sm text-white/50 hover:text-primary transition-colors">Home</a></li><li><a href="#about" class="text-sm text-white/50 hover:text-primary transition-colors">About Us</a></li><li><a href="#portfolio" class="text-sm text-white/50 hover:text-primary transition-colors">Portfolio</a></li><li><a href="#faq" class="text-sm text-white/50 hover:text-primary transition-colors">FAQ</a></li><li><a href="#contact" class="text-sm text-white/50 hover:text-primary transition-colors">Contact</a></li></ul></div>
+            <div><h4 class="font-heading font-semibold text-white mb-4">Services</h4><ul class="space-y-3"><li><a href="#services" class="text-sm text-white/50 hover:text-accent transition-colors">Web Design</a></li><li><a href="#services" class="text-sm text-white/50 hover:text-accent transition-colors">Web Development</a></li><li><a href="#services" class="text-sm text-white/50 hover:text-accent transition-colors">Graphic Design</a></li><li><a href="#services" class="text-sm text-white/50 hover:text-accent transition-colors">Vector Tracing</a></li><li><a href="#services" class="text-sm text-white/50 hover:text-accent transition-colors">E-Commerce</a></li></ul></div>
+            <div><h4 class="font-heading font-semibold text-white mb-4">Contact</h4><ul class="space-y-3"><li class="text-sm text-white/50">hello@SANRAYtech.com</li><li class="text-sm text-white/50">+1 (234) 567-890</li><li class="text-sm text-white/50">Remote — Worldwide</li></ul></div>
+        </div>
+        <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-white/40">Copyright &copy; 2025 SANRAY Tech. All rights reserved.</p>
+            <div class="flex gap-6"><a href="#" class="text-xs text-white/40 hover:text-primary transition-colors">Privacy Policy</a><a href="#" class="text-xs text-white/40 hover:text-primary transition-colors">Terms of Service</a></div>
+        </div>
+    </div>
+</footer>
+
+<a href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<script>
+window.addEventListener('load',function(){setTimeout(function(){document.getElementById('loadingScreen').classList.add('hidden')},600)});
+var sp=document.getElementById('scroll-progress');
+window.addEventListener('scroll',function(){var s=window.scrollY,d=document.documentElement.scrollHeight-window.innerHeight;sp.style.width=(s/d*100)+'%'});
+var nb=document.getElementById('navbar');
+window.addEventListener('scroll',function(){if(window.scrollY>50){nb.style.background='#0F172A';nb.style.boxShadow='0 1px 20px rgba(0,0,0,0.3)';nb.style.borderBottom='1px solid rgba(255,255,255,0.1)'}else{nb.style.background='transparent';nb.style.boxShadow='none';nb.style.borderBottom='none'}});
+var secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',function(){var c='';secs.forEach(function(s){if(window.scrollY>=s.offsetTop-120)c=s.getAttribute('id')});nls.forEach(function(l){l.classList.remove('active-link','text-blck');l.classList.add('text-black/60');if(l.getAttribute('href')==='#'+c){l.classList.add('active-link','text-black');l.classList.remove('text-black/60')}})});
+document.getElementById('mobileToggle').addEventListener('click',function(){document.getElementById('mobileMenu').classList.add('open')});
+document.getElementById('mobileClose').addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open')});
+document.querySelectorAll('.mobile-link').forEach(function(l){l.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('open')})});
+function ros(){document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(e){if(e.getBoundingClientRect().top<window.innerHeight-80)e.classList.add('active')})}
+window.addEventListener('scroll',ros);window.addEventListener('load',function(){setTimeout(ros,700)});
+var sc=false;
+function cs(){if(sc)return;var s=document.querySelector('.stat-number');if(!s)return;if(s.getBoundingClientRect().top<window.innerHeight-50){sc=true;document.querySelectorAll('.stat-number').forEach(function(e){var t=parseInt(e.getAttribute('data-target')),st=performance.now();(function u(n){var p=Math.min((n-st)/2000,1),q=1-Math.pow(1-p,3);e.textContent=Math.floor(q*t)+'+';if(p<1)requestAnimationFrame(u)})(st)})}}
+window.addEventListener('scroll',cs);
+var pd=[
+{img:'images/portfolio/vector-1.jpg',tag:'Vector Tracing',title:"Russell's Lawn Care Logo",desc:'Complex badge logo with star emblem, American flag detail, and script text converted to clean scalable vector.'},
+{img:'images/portfolio/vector-2.jpg',tag:'Vector Tracing',title:'Tiger Tennis Mascot',desc:'Sports mascot illustration with detailed fur, racket, and ball — fully vectorized for print and digital use.'},
+{img:'images/portfolio/vector-3.jpg',tag:'Vector Tracing',title:'WOW Workshop Logo',desc:'Event logo featuring cyclist, mountains, trees, and typography — pixel-perfect vector conversion.'},
+{img:'images/portfolio/vector-4.jpg',tag:'Vector Tracing',title:'Hard Work Money Badge',desc:'Detailed badge design with hand holding currency, dollar signs, and circular text — complete vector tracing.'},
+{img:'images/portfolio/vector-5.jpg',tag:'Vector Tracing',title:'Riverview Book Club Design',desc:'Intricate line art with fantasy elements including dragons, roses, bats, and magical book illustration.'},
+{img:'images/portfolio/vector-6.jpg',tag:'Vector Tracing',title:'Green Sox Baseball Logo',desc:'Sports team mascot logo with pickle character, baseball bat, and circular badge — clean vector output.'},
+{img:'images/portfolio/vector-7.jpg',tag:'Vector Tracing',title:'Varsity Cheer Logo',desc:'Clean circular badge with paw print and curved typography — crisp vector for apparel printing.'},
+{img:'images/portfolio/vector-8.jpg',tag:'Vector Tracing',title:'GV Cardinal Mascot',desc:'School mascot with head logo and full-body cardinal character — multi-element vector tracing.'},
+{img:'images/portfolio/vector-9.jpg',tag:'Vector Tracing',title:"Nana's Coffee House Logo",desc:'Cafe logo featuring house-in-cup concept with steam, laurel wreath, and elegant script typography.'},
+{img:'images/portfolio/vector-10.jpg',tag:'Vector Tracing',title:'Denton Farmpark Illustration',desc:'Photo-to-vector conversion of vintage vehicles, building, and signage — detailed illustration from photograph.'}
+];
+function openLightbox(i){var d=pd[i];document.getElementById('lightboxImg').src=d.img;document.getElementById('lightboxImg').alt=d.title;document.getElementById('lightboxTag').textContent=d.tag;document.getElementById('lightboxTitle').textContent=d.title;document.getElementById('lightboxDesc').textContent=d.desc;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closeLightbox(e){if(e.target===document.getElementById('lightbox')||e.currentTarget.tagName==='BUTTON'){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}});
+var ts=0,tt=5;
+function slideTestimonial(d){ts+=d;var tk=document.getElementById('testimonialTrack');if(window.innerWidth>=1024){if(ts<0)ts=tt-3;if(ts>tt-3)ts=0;tk.style.transform='translateX(-'+(ts*(100/3))+'%)'}else if(window.innerWidth>=768){if(ts<0)ts=tt-2;if(ts>tt-2)ts=0;tk.style.transform='translateX(-'+(ts*50)+'%)'}else{if(ts<0)ts=tt-1;if(ts>tt-1)ts=0;tk.style.transform='translateX(-'+(ts*100)+'%)'}}
+setInterval(function(){slideTestimonial(1)},5000);
+function toggleFaq(b){var a=b.nextElementSibling,i=b.querySelector('.faq-icon'),o=a.classList.contains('open');document.querySelectorAll('.faq-answer').forEach(function(x){x.classList.remove('open')});document.querySelectorAll('.faq-icon').forEach(function(x){x.style.transform='rotate(0deg)'});if(!o){a.classList.add('open');i.style.transform='rotate(45deg)'}}
+window.addEventListener('scroll',function(){var b=document.getElementById('scrollTop');if(window.scrollY>500)b.classList.add('visible');else b.classList.remove('visible')});
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var f=this,bt=document.getElementById('submitBtn'),tx=document.getElementById('submitText'),ar=document.getElementById('submitArrow'),sp2=document.getElementById('submitSpinner'),su=document.getElementById('formSuccess'),er=document.getElementById('formError');if(f.botcheck.checked)return;if(!f.name.value||!f.email.value||!f.phone.value||!f.service.value||!f.message.value){er.classList.remove('hidden');er.textContent='Please fill all required fields.';return}er.classList.add('hidden');su.classList.add('hidden');tx.textContent='Sending...';ar.classList.add('hidden');sp2.classList.remove('hidden');bt.disabled=true;fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){tx.textContent='Send Message';ar.classList.remove('hidden');sp2.classList.add('hidden');bt.disabled=false;if(d.success){su.classList.remove('hidden');f.reset()}else{er.classList.remove('hidden');er.textContent=d.message||'Error: '+JSON.stringify(d)}}).catch(function(err){tx.textContent='Send Message';ar.classList.remove('hidden');sp2.classList.add('hidden');bt.disabled=false;er.classList.remove('hidden');er.textContent='Network error: '+err.message})});
+</script>
+</body>
+</html>
